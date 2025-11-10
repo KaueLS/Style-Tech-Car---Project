@@ -1,20 +1,25 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>StyleTech Car - Sua Loja de Carros Estilizados</title>
-    <link href='https://cdn.boxicons.com/3.0.3/fonts/brands/boxicons-brands.min.css' rel='stylesheet'>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Oswald:wght@400;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="css/style3.css">
 </head>
+
 <body>
-    <script src="js/script.js"></script>
 
     <header class="main-header">
         <div class="container">
-            <div class="logo">
-                <a href="index.php"><h1>StyleTech Car</h1></a>
-            </div>
+            <a href="index.php" class="logo">
+                <img src="../img/logo.png" alt="">
+                <h1>StyleTech Car</h1>
+            </a>
+
             <nav class="main-nav">
                 <ul>
                     <li><a href="index.php">Início</a></li>
@@ -30,7 +35,8 @@
         <div class="container">
             <div class="hero-content">
                 <h2>Transforme Seu Sonho em Realidade Automotiva!</h2>
-                <p>Na StyleTech Car, seu carro ganha uma nova identidade. Compre carros estilizados ou personalize o seu próprio com temas únicos!</p>
+                <p>Na StyleTech Car, seu carro ganha uma nova identidade. Compre carros estilizados ou personalize o seu
+                    próprio com temas únicos!</p>
                 <a href="carros_venda.php" class="btn btn-secondary">Ver Carros à Venda</a>
                 <a href="cadastrar_carro.php" class="btn btn-tertiary">Estilizar Meu Carro</a>
             </div>
@@ -101,6 +107,11 @@
         </div>
     </footer>
 
-    
+
+
+    <script src="js/script.js"></script>
+
+
 </body>
+
 </html>

@@ -5,11 +5,14 @@
   Branco: #ffffff
   Destaque/Ouro: #ffcc00
 */
- 
-body, #body {
+
+body,
+#body {
     font-family: Arial, sans-serif;
-    background-color: #1a1a1a; /* Fundo Preto (Substituído de $cor_principal) */
-    color: #ffffff; /* Cor do Texto (Substituído de $cor_texto) */
+    background-color: #1a1a1a;
+    /* Fundo Preto (Substituído de $cor_principal) */
+    color: #ffffff;
+    /* Cor do Texto (Substituído de $cor_texto) */
     display: flex;
     justify-content: center;
     align-items: center;
@@ -20,65 +23,75 @@ body, #body {
 
 }
 
- 
+
 .cadastro-container {
-    background-color: #333333; /* Um tom de cinza escuro para o container */
+    background-color: #333333;
+    /* Um tom de cinza escuro para o container */
     padding: 40px;
     border-radius: 8px;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
     width: 100%;
     max-width: 400px;
-    border: 1px solid #c0c0c0; /* Borda Prata (Substituído de $cor_secundaria) */
+    border: 1px solid #c0c0c0;
+    /* Borda Prata (Substituído de $cor_secundaria) */
 }
- 
+
 .logo {
     text-align: center;
     margin-bottom: 30px;
 }
- 
+
 .logo h1 {
-    color: #c0c0c0; /* Título Prata (Substituído de $cor_secundaria) */
+    color: #c0c0c0;
+    /* Título Prata (Substituído de $cor_secundaria) */
     font-size: 2em;
     letter-spacing: 2px;
-    border-bottom: 2px solid #ffcc00; /* Linha de destaque (Substituído de $cor_destaque) */
+    border-bottom: 2px solid #ffcc00;
+    /* Linha de destaque (Substituído de $cor_destaque) */
     padding-bottom: 5px;
     display: inline-block;
 }
- 
+
 .form-group {
     margin-bottom: 20px;
 }
- 
+
 .form-group label {
     display: block;
     margin-bottom: 8px;
-    color: #c0c0c0; /* Labels Prata (Substituído de $cor_secundaria) */
+    color: #c0c0c0;
+    /* Labels Prata (Substituído de $cor_secundaria) */
     font-weight: bold;
 }
- 
+
 .form-group input[type="text"],
 .form-group input[type="email"],
 .form-group input[type="tel"],
 .form-group input[type="password"] {
     width: 100%;
     padding: 12px;
-    border: 1px solid #c0c0c0; /* Borda Prata (Substituído de $cor_secundaria) */
+    border: 1px solid #c0c0c0;
+    /* Borda Prata (Substituído de $cor_secundaria) */
     border-radius: 4px;
-    background-color: #1a1a1a; /* Fundo Preto (Substituído de $cor_principal) */
+    background-color: #1a1a1a;
+    /* Fundo Preto (Substituído de $cor_principal) */
     color: #ffffff;
     box-sizing: border-box;
 }
- 
+
 .form-group input:focus {
-    border-color: #ffcc00; /* Foco de Destaque (Substituído de $cor_destaque) */
+    border-color: #ffcc00;
+    /* Foco de Destaque (Substituído de $cor_destaque) */
     outline: none;
 }
- 
+
 .btn-submit {
     width: 100%;
     padding: 15px;
-    background-color: #c0c0c0; /* Botão Prata (Substituído de $cor_secundaria) */
-    color: #1a1a1a; /* Texto Preto no Botão (Substituído de $cor_principal) */
+    background-color: #c0c0c0;
+    /* Botão Prata (Substituído de $cor_secundaria) */
+    color: #1a1a1a;
+    /* Texto Preto no Botão (Substituído de $cor_principal) */
     border: none;
     border-radius: 4px;
     font-size: 1.1em;
@@ -86,18 +99,19 @@ body, #body {
     transition: background-color 0.3s ease;
     font-weight: bold;
 }
- 
+
 .btn-submit:hover {
-    background-color: #e0e0e0; /* Prata mais claro no hover */
+    background-color: #e0e0e0;
+    /* Prata mais claro no hover */
 }
- 
+
 .message {
     margin-top: 20px;
     padding: 15px;
     border-radius: 4px;
-    background-color: #28a745; /* Verde para Sucesso */
-    color: #ffffff; /* Cor do Texto (Substituído de $cor_texto) */
+    background-color: #28a745;
+    /* Verde para Sucesso */
+    color: #ffffff;
+    /* Cor do Texto (Substituído de $cor_texto) */
     text-align: center;
 }
-
-
