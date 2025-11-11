@@ -14,21 +14,25 @@
 <body>
 
     <header class="main-header">
-        <div class="container">
-            <a href="index.php" class="logo">
-                <img src="../img/logo.png" alt="">
-                <h1>StyleTech Car</h1>
-            </a>
-
-            <nav class="main-nav">
+        <nav class="container">
+            <div class="coluna-1">
+                <a href="index.php" class="logo">
+                    <img src="../img/logo.png" alt="">
+                    <h1>StyleTech Car</h1>
+                </a>
+            </div>
+            <div class="coluna-2">
                 <ul>
                     <li><a href="index.php">Início</a></li>
                     <li><a href="carros_venda.php">Carros para Venda</a></li>
                     <li><a href="cadastrar_carro.php">Estilize o Seu</a></li>
-                    <li><a href="login.php" class="btn btn-primary">Login / Cadastro</a></li>
                 </ul>
-            </nav>
-        </div>
+            </div>
+            <div class="coluna-3">
+                <a href="login.php" class="btn btn-primary">Login / Cadastro</a>
+
+            </div>
+        </nav>
     </header>
 
     <section class="hero">
@@ -100,7 +104,7 @@
 
     <footer class="main-footer">
         <div class="container">
-            <p>&copy; 2023 StyleTech Car. Todos os direitos reservados.</p>
+            <p>&copy; <?php echo date("Y"); ?> StyleTech Car. Todos os direitos reservados.</p>
             <div class="social-links">
                 <a href="#">Facebook</a> | <a href="#">Instagram</a> | <a href="#">Twitter</a>
             </div>

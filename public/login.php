@@ -15,7 +15,9 @@ unset($_SESSION['erro_login']);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>StyleTech Car | Login</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <link href='https://cdn.boxicons.com/3.0.3/fonts/brands/boxicons-brands.min.css' rel='stylesheet'>
+
     <link rel="stylesheet" href="css/style2.css">
 </head>
 
@@ -38,13 +40,13 @@ unset($_SESSION['erro_login']);
                     <div class="forgot-link">
                         <label for="email"></label>
                         <input type="email" id="email" name="email" required placeholder="E-mail">
-                        <i class='bx  bx-user'></i>
+                        <i class='bx  bx-user icone' ></i>
                     </div>
 
                     <div class="forgot-link">
                         <label for="senha"></label>
                         <input type="password" id="senha" name="senha" required placeholder="Senha">
-                        <i class='bx bx-lock'></i>
+                        <i class='bx bx-lock lock'></i>
                     </div>
 
                     <div class="input-box">
@@ -53,10 +55,9 @@ unset($_SESSION['erro_login']);
 
                     <button type="submit" class="btn-login">Entrar</button>
                     <br> <br>
-                    <div class="forgot-link">
-                        Não tem cadastro?
-                        <a href="cadastro.php" class="link-cadastro"> Cadastre-se.</a>
-                    </div>
+
+                    <div class="redes">Ou entre com outras redes</div>
+                    <br>
 
                     <div class="social-icons">
                         <a href="#"><i class='bxl  bx-google'></i></a>
@@ -70,7 +71,7 @@ unset($_SESSION['erro_login']);
 
             <div class="toggle-box">
                 <div class="toggle-panel toggle-left">
-                    <h1>Ola, Seja Bem Vindo!</h1>
+                    <h1>Olá, Seja Bem Vindo!</h1>
                     <p>Não possui um cadastro?</p>
                     <a href="cadastro.php" class="cadastro">
                         <button class="btn-cadastro">Cadastre-se</button>

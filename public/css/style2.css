@@ -16,13 +16,13 @@ body {
 }
 
 .login-container {
-  display: flex;
   position: relative;
   width: 850px;
   height: 550px;
-  background: #ffff;
+  background: #fff;
   border-radius: 30px;
   box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
 }
 
 .form-group {
@@ -30,15 +30,13 @@ body {
   right: 0%;
   width: 50%;
   height: 100%;
-  background: #ffff;
+  background: #fff;
   align-items: center;
   text-align: center;
   color: #333;
   padding: 40px;
   z-index: 1;
 }
-
-
 
 .login-container h1 {
   font-size: 36px;
@@ -66,7 +64,16 @@ body {
   color: #888;
   font-weight: 400;
 }
-
+.forgot-link .icone {
+  position: absolute;
+  right: 12px;
+  top: 16px;
+}
+.forgot-link .lock {
+  position: absolute;
+  right: 12px;
+  top: 16px;
+}
 .input-box {
   margin: -15px 0 15px;
 }
@@ -75,6 +82,11 @@ body {
   font-size: 14.5px;
   color: #333;
   text-decoration: none;
+  cursor: pointer;
+  transition: all ease-in-out 0.2s;
+}
+.input-box a:hover {
+  color: #d1d403;
 }
 
 .btn-login {
@@ -104,17 +116,51 @@ body {
   position: absolute;
   width: 100%;
   height: 100%;
-  background: #333 ;
 }
-.toggle-box .btn-cadastro {
-  width: 100%;
-  height: 48px;
+
+.toggle-box::before {
+  content: "";
+  position: absolute;
+  left: -250%;
+  width: 300%;
+  height: 100%;
   background: #7494ec;
-  border-radius: 8px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-  border: none;
-  cursor: pointer;
-  font-size: 16px;
+  border-radius: 150px;
+  z-index: 2;
+}
+
+.toggle-panel {
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  /*background: seagreen;*/
   color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+}
+
+.toggle-panel p {
+  margin-bottom: 20px;
+  margin: 15px 0 15px;
+}
+
+.toggle-box .btn-cadastro {
+  width: 160%;
+  height: 46px;
+  background: transparent;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  box-shadow: none;
+  font-size: 16px;
   font-weight: 600;
+  cursor: pointer;
+  color: #fff;
+  transition: all ease-in-out 0.2s;
+}
+.toggle-box .btn-cadastro:hover {
+  background-color: #fff;
+  color: #7494ec;
 }
