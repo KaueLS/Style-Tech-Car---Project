@@ -1,0 +1,139 @@
+/* public/css/style.css */
+
+/* Reset básico para melhor consistência */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Requisito: Formatação de fontes e Background da pagina */
+body {
+  font-family: Arial, sans-serif; /* Use Google Fonts para algo mais moderno! */
+  background-color: #f4f4f9; /* Fundo suave */
+  color: #333;
+  line-height: 1.6;
+}
+
+header {
+  background-color: #007bff; /* Azul vibrante (Tech Car) */
+  color: white;
+  padding: 15px 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+nav h1 {
+  font-size: 1.5em;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  padding: 0 15px;
+  transition: color 0.3s;
+}
+
+nav ul li a:hover {
+  color: #ffc107; /* Amarelo (Destaque) */
+}
+
+.container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+h2 {
+  text-align: center;
+  color: #007bff;
+  margin-bottom: 30px;
+}
+
+/* Estilo para a lista de carros */
+.lista-carros {
+  display: grid;
+  /* Responsividade: Exibe 1 coluna em telas pequenas, 2 ou 3 em telas maiores */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.card-carro {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+
+.card-carro:hover {
+  transform: translateY(-5px);
+}
+
+.card-carro img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card-carro .info {
+  padding: 15px;
+}
+
+.card-carro h3 {
+  margin-top: 0;
+  color: #333;
+}
+
+.card-carro p {
+  margin: 8px 0;
+  font-size: 0.9em;
+}
+
+.card-carro .valor span {
+  font-size: 1.4em;
+  color: #dc3545; /* Cor de preço em destaque */
+  font-weight: bold;
+}
+
+.btn-comprar {
+  display: block;
+  text-align: center;
+  padding: 10px;
+  background-color: #28a745; /* Verde para ação */
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  margin-top: 15px;
+  transition: background-color 0.3s;
+}
+
+.btn-comprar:hover {
+  background-color: #218838;
+}
+
+/* Requisito: Responsividade (ajuste extra para telas muito pequenas) */
+@media (max-width: 600px) {
+  nav {
+    flex-direction: column;
+  }
+  nav ul {
+    padding-top: 10px;
+  }
+  nav ul li {
+    margin: 5px 0;
+  }
+}

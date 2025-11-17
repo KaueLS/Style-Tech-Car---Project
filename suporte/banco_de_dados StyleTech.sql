@@ -47,7 +47,8 @@ CREATE TABLE `carro_cliente` (
 INSERT INTO clientes (nome, senha, telefone, email, cpf, cep) VALUES
 ('Eduardo','123456','1199999-9999','eduardo@gmail.com'),
 ('Gustavo','456123','1198888-8888','gustavo@gmail.com'),
-('Kaue','789456','1197777-7777','kaue@gmail.com');
+('Kaue','789456','1197777-7777','kaue@gmail.com'),
+('Rodrigo', '555666', '1196666-6666', 'rodrigo@gmail.com');
  
 -- Administradores
 INSERT INTO administradores (email, senha) VALUES
@@ -55,9 +56,6 @@ INSERT INTO administradores (email, senha) VALUES
 ('Admin2','admin2','admin456'),
 ('Admin3','admin3','admin789');
 
--- ***************************************************************
--- REQUISITO 1: CRIAR, USAR E APAGAR O BANCO DE DADOS
--- ***************************************************************
 
 -- Apagar o banco de dados (se existir)
 DROP DATABASE IF EXISTS `styletech_car_completo`;
@@ -68,10 +66,6 @@ CREATE DATABASE IF NOT EXISTS `styletech_car_completo` CHARACTER SET utf8mb4 COL
 -- Usar o banco de dados
 USE `styletech_car_completo`;
 
-
--- ***************************************************************
--- REQUISITO 2: CRIAR, ALTERAR E APAGAR TABELAS
--- ***************************************************************
 
 -- 1. Criação da tabela USUARIOS (Ajustada para o novo banco)
 CREATE TABLE IF NOT EXISTS `usuarios` (

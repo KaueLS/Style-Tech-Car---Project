@@ -18,7 +18,7 @@ unset($_SESSION['erro_login']);
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <link href='https://cdn.boxicons.com/3.0.3/fonts/brands/boxicons-brands.min.css' rel='stylesheet'>
 
-    <link rel="stylesheet" href="css/style2.css">
+    <link rel="stylesheet" href="css/login.css">
 </head>
 
 <body>
@@ -26,69 +26,56 @@ unset($_SESSION['erro_login']);
     <div class="login-container">
 
         <?php if (!empty($erro_login)): ?>
-            <p style="color: red; text-align: center; margin-bottom: 15px;"><?php echo $erro_login; ?></p>
+            <p style="color: red; text-align: center; margin-bottom: 15px;"><?php echo htmlspecialchars($erro_login); ?></p>
         <?php endif; ?>
 
-        <form action="../app/dashboard.php" method="POST">
+        <form action="dashboard.php" method="POST" class="form-group">
+
+            <h1>Login</h1>
 
             <input type="hidden" name="acao" value="login">
 
-            <div class="form-group">
-
-                <form action="">
-                    <h1>Login</h1>
-                    <div class="forgot-link">
-                        <label for="email"></label>
-                        <input type="email" id="email" name="email" required placeholder="E-mail">
-                        <i class='bx  bx-user icone' ></i>
-                    </div>
-
-                    <div class="forgot-link">
-                        <label for="senha"></label>
-                        <input type="password" id="senha" name="senha" required placeholder="Senha">
-                        <i class='bx bx-lock lock'></i>
-                    </div>
-
-                    <div class="input-box">
-                        <a href="#"> Esqueceu sua senha?</a>
-                    </div>
-
-                    <button type="submit" class="btn-login">Entrar</button>
-                    <br> <br>
-
-                    <div class="redes">Ou entre com outras redes</div>
-                    <br>
-
-                    <div class="social-icons">
-                        <a href="#"><i class='bxl  bx-google'></i></a>
-                        <a href="#"><i class='bxl  bx-linkedin'></i></a>
-                        <a href="#"><i class='bxl  bx-github'></i></a>
-                        <a href="#"><i class='bxl  bx-facebook'></i></a>
-                    </div>
-                </form>
+            <div class="forgot-link">
+                <label for="email"></label>
+                <input type="email" id="email" name="email" required placeholder="E-mail">
+                <i class='bx bx-user icone'></i>
             </div>
 
-
-            <div class="toggle-box">
-                <div class="toggle-panel toggle-left">
-                    <h1>Olá, Seja Bem Vindo!</h1>
-                    <p>Não possui um cadastro?</p>
-                    <a href="cadastro.php" class="cadastro">
-                        <button class="btn-cadastro">Cadastre-se</button>
-
-                    </a>
-                </div>
+            <div class="forgot-link">
+                <label for="senha"></label>
+                <input type="password" id="senha" name="senha" required placeholder="Senha">
+                <i class='bx bx-lock lock'></i>
             </div>
 
+            <div class="input-box">
+                <a href="cadastro.php"> Esqueceu sua senha?</a>
+            </div>
 
+            <button type="submit" class="btn-login">Entrar</button>
+            <br> <br>
+
+            <div class="redes">Ou entre com outras redes</div>
+            <br>
+
+            <div class="social-icons">
+                <a href="#"><i class='bxl bx-google'></i></a>
+                <a href="#"><i class='bxl bx-linkedin'></i></a>
+                <a href="#"><i class='bxl bx-github'></i></a>
+                <a href="#"><i class='bxl bx-facebook'></i></a>
+            </div>
 
         </form>
-
+        <div class="toggle-box">
+            <div class="toggle-panel toggle-left">
+                <h1>Olá, Seja Bem Vindo!</h1>
+                <p>Não possui um cadastro?</p>
+                <a href="cadastro.php" class="cadastro">
+                    <button class="btn-cadastro">Cadastre-se</button>
+                </a>
+            </div>
+        </div>
 
     </div>
-
-
-
     <script src="script.js"></script>
 
 </body>

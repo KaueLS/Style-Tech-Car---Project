@@ -8,7 +8,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Oswald:wght@400;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/style3.css">
+    <link rel="stylesheet" href="css/index.css">
 </head>
 
 <body>
@@ -52,19 +52,19 @@
             <h3>Por que escolher a StyleTech Car?</h3>
             <div class="feature-grid">
                 <div class="feature-item">
-                    <img src="img/icon-design.png" alt="Design Exclusivo">
+                    <img src="../img/verde.png" alt="Design Exclusivo">
                     <h4>Design Exclusivo</h4>
                     <p>Estilos únicos baseados em animes, filmes, esportes e muito mais.</p>
                 </div>
                 <div class="feature-item">
-                    <img src="img/icon-qualidade.png" alt="Qualidade Premium">
+                    <img src="../img/ferramenta.png" alt="Qualidade Premium">
                     <h4>Qualidade Premium</h4>
                     <p>Materiais de ponta e artesãos experientes garantem o melhor acabamento.</p>
                 </div>
                 <div class="feature-item">
-                    <img src="img/icon-personalizacao.png" alt="Personalização Total">
+                    <img src="../img/branco.png" alt="Personalização Total">
                     <h4>Personalização Total</h4>
-                    <p>Seu carro, suas regras. Crie a customização perfeita para você.</p>
+                    <p>Seu carro, do seu jeito. Crie a customização perfeita para você.</p>
                 </div>
             </div>
         </div>
@@ -75,17 +75,17 @@
             <h2>Nossos Carros Estilizados em Destaque</h2>
             <div class="car-grid">
                 <div class="car-item">
-                    <img src="img/carro1.jpg" alt="Carro Estilizado Anime">
+                    <img src="../img/anime.png" alt="Carro Estilizado Anime">
                     <h3>Carro Tema Anime</h3>
                     <p>Um clássico com arte japonesa vibrante.</p>
                 </div>
                 <div class="car-item">
-                    <img src="img/carro2.jpg" alt="Carro Estilizado Esportivo">
+                    <img src="../img/lamborghini.png" alt="Carro Estilizado Esportivo">
                     <h3>Esportivo de Luxo</h3>
                     <p>Aerodinâmica e estilo para as pistas.</p>
                 </div>
                 <div class="car-item">
-                    <img src="img/carro3.jpg" alt="Carro Estilizado Filme">
+                    <img src="../img/skyline.png" alt="Carro Estilizado Filme">
                     <h3>Edição Limitada Filme</h3>
                     <p>Inspirado nos maiores sucessos do cinema.</p>
                 </div>

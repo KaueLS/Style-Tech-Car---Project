@@ -9,13 +9,13 @@
 }
 
 :root {
-  --primary-color: #ff4500;
+  --primary-color: #ffcc00;
   /* Laranja Vívido - Destaque */
   --secondary-color: #000000;
   /* Preto - Base */
   --tertiary-color: #333333;
   /* Cinza Escuro */
-  --accent-color: #00bcd4;
+  --accent-color: #000000;
   /* Azul Turquesa - Detalhes */
   --text-light: #f4f4f4;
   --text-dark: #1a1a1a;
@@ -27,7 +27,7 @@ body {
   font-family: "Montserrat", sans-serif;
   /* Requisito: Formatação de fontes */
   line-height: 1.6;
-  color: var(--text-dark);
+  color: #ffcc00;
   background: var(--bg-light);
   /* Requisito: Background da pagina */
   min-height: 100vh;
@@ -59,16 +59,16 @@ a:hover {
 }
 
 .main-header .btn:hover {
-padding: 12px 32px;
+  padding: 12px 32px;
 }
 
 .btn-primary {
-  background-color: var(--primary-color);
+  background-color: #000000;
   color: var(--text-light);
 }
 
 .btn-primary:hover {
-  background-color: #e63900;
+  background-color: #ffcc00;
   /* Tom mais escuro */
 }
 
@@ -78,16 +78,16 @@ padding: 12px 32px;
 }
 
 .btn-secondary:hover {
-  background-color: #00a4bd;
+  background-color: #ffcc00;
 }
 
 .btn-tertiary {
-  background-color: var(--tertiary-color);
+  background-color: #000000;
   color: var(--text-light);
 }
 
 .btn-tertiary:hover {
-  background-color: var(--secondary-color);
+  background-color: #ffcc00;
 }
 
 .btn-large {
@@ -173,8 +173,7 @@ padding: 12px 32px;
 
 /* --- Hero Section --- */
 .hero {
-  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
-    url("../img/hero-bg.jpg") no-repeat center center/cover;
+  background-color: #333333;
   color: var(--text-light);
   text-align: center;
   padding: 100px 20px;
@@ -210,7 +209,7 @@ padding: 12px 32px;
 .features {
   padding: 60px 0;
   background-color: var(--bg-dark);
-  color: var(--text-light);
+  color: #ffcc00;
   text-align: center;
 }
 
@@ -218,7 +217,7 @@ padding: 12px 32px;
   font-family: "Oswald", sans-serif;
   font-size: 2.5em;
   margin-bottom: 40px;
-  color: var(--primary-color);
+  color: #ffffff;
 }
 
 .feature-grid {
@@ -239,16 +238,17 @@ padding: 12px 32px;
 }
 
 .feature-item img {
-  width: 80px;
-  height: 80px;
-  margin-bottom: 20px;
+  width: 100%;
+  height: 232px;
+  object-fit: cover;
+  display: block;
 }
 
 .feature-item h4 {
   font-family: "Oswald", sans-serif;
   font-size: 1.5em;
   margin-bottom: 10px;
-  color: var(--accent-color);
+  color: #ffcc00;
 }
 
 .feature-item p {
@@ -260,14 +260,14 @@ padding: 12px 32px;
 .showcase {
   padding: 80px 0;
   text-align: center;
-  background-color: var(--bg-light);
+  background-color: #333333;
 }
 
 .showcase h2 {
   font-family: "Oswald", sans-serif;
   font-size: 3em;
   margin-bottom: 50px;
-  color: var(--secondary-color);
+  color: #ffffff;
 }
 
 .car-grid {
@@ -277,7 +277,7 @@ padding: 12px 32px;
 }
 
 .car-item {
-  background-color: #f8f8f8;
+  background-color: var(--bg-dark);
   border-radius: 10px;
   overflow: hidden;
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
@@ -302,19 +302,19 @@ padding: 12px 32px;
   font-family: "Oswald", sans-serif;
   font-size: 1.8em;
   margin: 20px 0 10px;
-  color: var(--primary-color);
+  color: #ffcc00;
 }
 
 .car-item p {
   padding: 0 20px 20px;
   font-size: 0.9em;
-  color: var(--tertiary-color);
+  color: #ffcc00;
 }
 
 /* --- Call to Action Section --- */
 .call-to-action {
-  background: var(--primary-color);
-  color: var(--text-light);
+  background-color: #1a1a1a;
+  color: #ffffff;
   text-align: center;
   padding: 80px 20px;
 }
@@ -332,18 +332,19 @@ padding: 12px 32px;
 }
 
 .call-to-action .btn {
-  background-color: var(--secondary-color);
-  color: var(--text-light);
+  background-color: #000000;
+  color: #ffffff;
 }
 
 .call-to-action .btn:hover {
-  background-color: var(--tertiary-color);
+  background-color: #ffcc00;
+  color: var(--text-dark);
 }
 
 /* --- Footer --- */
 .main-footer {
-  background-color: var(--secondary-color);
-  color: var(--text-light);
+  background-color: #222222;
+  color: #ffcc00;
   text-align: center;
   padding: 25px 0;
   margin-top: auto;
@@ -362,7 +363,7 @@ padding: 12px 32px;
 }
 
 .main-footer .social-links a {
-  color: var(--accent-color);
+  color: #ffcc00;
   margin: 0 10px;
   font-size: 0.95em;
 }

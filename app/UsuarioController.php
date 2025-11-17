@@ -1,14 +1,17 @@
 <?php
+// Inicia a sessão ANTES de qualquer output
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
-// Inclui a classe Model do Usuário
+// Inclui as classes e helpers necessários
 require_once 'Usuario.php';
-// Inclui o Helper para funções utilitárias (redirecionar, mensagens)
 require_once 'Helper.php';
+// ATENÇÃO: A Conexao.php é incluída PELA Usuario.php, então não precisamos dela aqui.
 
 /**
  * Classe UsuarioController
  * Gerencia a lógica de negócios para Autenticação (Login, Cadastro, Logout).
- * Lida com as requisições POST vindas dos formulários.
  */
 class UsuarioController {
 
@@ -16,13 +19,11 @@ class UsuarioController {
 
     /**
      * CONSTRUTOR CORRIGIDO
-     * Recebe o objeto de conexão do banco de dados e o passa para o Model.
-     * @param mysqli $conexao Objeto de conexão mysqli ativo.
+     * Usa o padrão Singleton que já definimos.
      */
-    public function __construct($conexao) {
-        // CORREÇÃO: Inicializa $usuarioModel passando o objeto de conexão, 
-        // o que era a causa do erro de conexão.
-        $this->usuarioModel = new Usuario($conexao);
+    public function __construct() {
+        // A classe Usuario.php já busca a conexão internamente
+        $this->usuarioModel = new Usuario();
     }
 
     
@@ -37,16 +38,15 @@ class UsuarioController {
         $this->usuarioModel->setNome($dados['nome'] ?? '');
         $this->usuarioModel->setEmail($dados['email'] ?? '');
         
-        // Validação básica da senha antes de hashear
         if (empty($dados['senha'])) {
              return ['sucesso' => false, 'mensagem' => 'A senha é obrigatória.'];
         }
 
-        // Importante: A senha recebida (POST) DEVE ser hasheada antes de ser definida no Model
+        // Hashear a senha
         $senha_hash = password_hash($dados['senha'], PASSWORD_DEFAULT);
         $this->usuarioModel->setSenha($senha_hash);
         
-        // Configurar demais dados (Garantindo que todos os setters do Model sejam chamados)
+        // Configurar demais dados
         $this->usuarioModel->setTelefone($dados['telefone'] ?? '');
         $this->usuarioModel->setCpf($dados['cpf'] ?? '');
         $this->usuarioModel->setCep($dados['cep'] ?? '');
@@ -55,6 +55,9 @@ class UsuarioController {
         $this->usuarioModel->setBairro($dados['bairro'] ?? '');
         $this->usuarioModel->setCidade($dados['cidade'] ?? '');
         
+        // Faltou o 'uf' no seu código original
+        $this->usuarioModel->setUf($dados['uf'] ?? '');
+
 
         // 2. Validação de dados (Requisito do professor)
         $erros = $this->usuarioModel->validarDados();
@@ -64,17 +67,16 @@ class UsuarioController {
             return ['sucesso' => false, 'mensagem' => 'Erro de validação.', 'erros' => $erros];
         }
 
-        // 3. Verifica se o e-mail já existe (Regra de Negócio)
-        // Note: A função buscarPorEmail foi feita para retornar um array ou null, então a checagem é direta
+        // 3. Verifica se o e-mail já existe
         if ($this->usuarioModel->buscarPorEmail($this->usuarioModel->getEmail())) {
              return ['sucesso' => false, 'mensagem' => 'Este e-mail já está cadastrado.'];
         }
 
         // 4. Tenta inserir no banco de dados (CRUD - Inclusão)
         if ($this->usuarioModel->inserir()) {
-            return ['sucesso' => true, 'mensagem' => 'Cadastro realizado com sucesso!'];
+             return ['sucesso' => true, 'mensagem' => 'Cadastro realizado com sucesso!'];
         } else {
-            return ['sucesso' => false, 'mensagem' => 'Erro ao salvar no banco de dados.'];
+             return ['sucesso' => false, 'mensagem' => 'Erro ao salvar no banco de dados.'];
         }
     }
 
@@ -90,17 +92,18 @@ class UsuarioController {
         $usuario = $this->usuarioModel->buscarPorEmail($email);
 
         if ($usuario) {
-            // 2. Verifica a senha hasheada (Segurança)
+            // 2. Verifica a senha hasheada
             if (password_verify($senha_digitada, $usuario['senha'])) {
                 
                 // Login bem-sucedido!
-                // 3. Inicia a sessão (Requisito: usar funções básicas)
-                session_start();
+                // 3. Inicia a sessão (Já iniciamos no topo, aqui só definimos)
                 $_SESSION['logado'] = true;
                 $_SESSION['id_usuario'] = $usuario['id_usuario'];
                 $_SESSION['nome_usuario'] = $usuario['nome'];
-                // Salva o tipo de usuário (admin/cliente) para controle de acesso
-                $_SESSION['tipo_usuario'] = $usuario['tipo_usuario']; 
+                
+                // Nota: Verifique se sua tabela 'usuario' tem a coluna 'tipo_usuario'
+                // Se não tiver, remova a linha abaixo ou adicione a coluna no MySQL
+                // $_SESSION['tipo_usuario'] = $usuario['tipo_usuario']; 
 
                 return true; // Login OK
 
@@ -121,8 +124,7 @@ class UsuarioController {
         }
         session_unset();
         session_destroy();
-        // Usa a função do Helper para evitar o header() direto no Controller
-        Helper::redirecionar('index.php');
+        Helper::redirecionar('../index.php'); // Redireciona para a raiz
     }
 
     /**
@@ -130,11 +132,74 @@ class UsuarioController {
      * @return bool
      */
     public static function estaLogado() {
-        // Função estática para ser chamada de qualquer lugar
         if (session_status() === PHP_SESSION_NONE) {
             session_start();
         }
         return (isset($_SESSION['logado']) && $_SESSION['logado'] === true);
     }
 }
+
+
+// ===================================================================
+//
+// BLOCO DE EXECUÇÃO (O "ROTEADOR")
+// Esta é a parte que faltava. Ela é executada quando o formulário
+// (login.php ou cadastro.php) envia dados para este arquivo.
+//
+// ===================================================================
+
+// 1. Pega a 'acao' vinda do formulário (do campo <input type="hidden" name="acao" ...>)
+$acao = $_POST['acao'] ?? $_GET['acao'] ?? '';
+
+
+// 2. Cria o controlador
+$controller = new UsuarioController();
+
+// 3. Decide qual método da classe chamar
+switch ($acao) {
+
+    case 'login':
+        // Pega os dados do POST
+        $email = $_POST['email'] ?? '';
+        $senha = $_POST['senha'] ?? '';
+
+        // Tenta logar
+        $sucesso = $controller->logarUsuario($email, $senha);
+
+        if ($sucesso) {
+            // SUCESSO: Redireciona para o Dashboard (que está na raiz)
+            Helper::redirecionar('../dashboard.php');
+        } else {
+            // FALHA: Volta para o login com mensagem de erro
+            Helper::definirMensagem('erro_login', 'E-mail ou senha inválidos.');
+            Helper::redirecionar('../login.php');
+        }
+        break;
+
+    case 'cadastro':
+        // Tenta cadastrar usando todos os dados do POST
+        $resultado = $controller->cadastrarUsuario($_POST);
+
+        if ($resultado['sucesso']) {
+            // SUCESSO: Redireciona para o login com mensagem de sucesso
+            Helper::definirMensagem('sucesso_cadastro', $resultado['mensagem']);
+            Helper::redirecionar('../login.php');
+        } else {
+            // FALHA: Volta para o cadastro com a mensagem de erro
+            Helper::definirMensagem('erro_cadastro', $resultado['mensagem']);
+            // (O ideal seria salvar os 'erros' na sessão também para exibir no form)
+            Helper::redirecionar('../cadastro.php');
+        }
+        break;
+
+    case 'logout':
+        $controller->deslogar();
+        break;
+
+    default:
+        // Se nenhuma ação válida for passada, volta para o início
+        Helper::redirecionar('../index.php');
+        break;
+}
+
 ?>
